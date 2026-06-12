@@ -10,8 +10,8 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 
 def load_preprocessed_data():
     """Memuat data yang telah dipreproses."""
-    train_path = '../hr_attrition_preprocessing/train_df.csv'
-    test_path = '../hr_attrition_preprocessing/test_df.csv'
+    train_path = 'hr_attrition_preprocessing/train_df.csv'
+    test_path = 'hr_attrition_preprocessing/test_df.csv'
 
     train_df = pd.read_csv(train_path)
     test_df = pd.read_csv(test_path)
@@ -59,11 +59,11 @@ def main():
     # 1. Load Data
     X_train, y_train, X_test, y_test = load_preprocessed_data()
 
-    # Set MLflow Experiment
-    mlflow.set_experiment("HR_Attrition_Prediction_RF")
-
     # Inisialisasi DagsHub untuk Remote Tracking
     dagshub.init(repo_owner='herirahmansyah', repo_name='Eksperimen_SML_Heri-rahmansyah', mlflow=True)
+
+    # Set MLflow Experiment (setelah inisialisasi remote server)
+    mlflow.set_experiment("HR_Attrition_Prediction_RF")
 
     # Mulai run MLflow
     with mlflow.start_run(run_name="RandomForest_GridSearch"):
